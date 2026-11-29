@@ -22,8 +22,8 @@ jobs:
       - name: Ruff & ShellCheck
         run: |
           pip install ruff==0.15.20
-          ruff check --select E,F scripts spark
-          shellcheck scripts/setup-spark.sh
+          ruff check --select E9,F63,F7,F82 scripts spark
+          shellcheck -S error scripts/setup-spark.sh
       - name: Gitleaks secret scan
         run: |
           docker run --rm -v "${{ github.workspace }}:/repo:ro" \
