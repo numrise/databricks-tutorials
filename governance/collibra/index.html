@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Collibra - Databricks Tutorials</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Collibra";
+        var mkdocs_page_input_path = "governance/collibra.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> Databricks Tutorials
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Spark</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../spark/">Getting Started</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../spark/01-installation-setup/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../spark/02-spark-fundamentals/">Fundamentals</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../spark/03-rdds-vs-dataframes/">RDDs vs DataFrames</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../spark/04-working-with-dataframes/">Working with DataFrames</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../spark/05-spark-sql-basics/">Spark SQL</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../spark/06-reading-writing-data/">Reading & Writing Data</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../spark/performance-tuning/">Performance Tuning</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Databricks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../databricks/">Getting Started</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../databricks/setup/">Setup</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../databricks/workspace/">Workspace & Clusters</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../databricks/notebooks/">Notebooks</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../databricks/unity_catalog/">Unity Catalog</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../databricks/permissions/">Permissions & Access Control</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../databricks/terraform/">Terraform</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Azure Databricks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../azure-databricks/">Getting Started</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../azure-databricks/setup/">Setup on Azure</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../azure-databricks/integration/">Integration</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../azure-databricks/cost/">Cost Optimization</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Data Governance</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../">Overview</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Collibra</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#core-concepts">Core Concepts</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#community">Community</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#domain">Domain</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#asset">Asset</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#business-glossary">Business Glossary</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#why-it-matters">Why it matters</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#data-catalog">Data Catalog</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#connecting-collibra-to-databricks-unity-catalog">Connecting Collibra to Databricks Unity Catalog</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#data-lineage">Data Lineage</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#data-stewardship">Data Stewardship</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#data-quality">Data Quality</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#policies-and-data-usage">Policies and Data Usage</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#rest-api">REST API</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#related">Related</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dsa/">Data Sharing & Stewardship (DSA)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../data_usage/">Data Usage Policies</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Guides</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guides/setup/">Setup Guide</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guides/troubleshooting/">Troubleshooting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guides/resources/">Resources</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guides/best-practices/">Best Practices</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Reference</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="" href="../../CONTRIBUTING.md">Contributing</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="../../MIGRATION_SUMMARY.md">Migration Summary</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="../../PROJECT_COMPLETION.md">Completion Report</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../about/">About</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">Databricks Tutorials</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Data Governance</li>
+      <li class="breadcrumb-item active">Collibra</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="collibra">Collibra</h1>
+<p><a href="https://www.collibra.com/">Collibra</a> is an enterprise data intelligence platform that provides data cataloguing, business glossary management, data lineage, data quality monitoring, and policy governance.</p>
+<ul>
+<li><a href="https://productresources.collibra.com/">Collibra documentation</a></li>
+<li><a href="https://university.collibra.com/">Collibra University</a></li>
+<li><a href="https://developer.collibra.com/">Collibra REST API</a></li>
+</ul>
+<hr />
+<h2 id="core-concepts">Core Concepts</h2>
+<h3 id="community">Community</h3>
+<p>The highest organisational unit in Collibra. Represents a business domain or department (e.g. Finance, HR, Data Engineering).</p>
+<pre><code>Community
+  └── Domain
+        └── Asset
+</code></pre>
+<h3 id="domain">Domain</h3>
+<p>A container within a community that groups related assets. Domains have a type (e.g. Business Glossary, Data Dictionary, Policy Domain).</p>
+<table>
+<thead>
+<tr>
+<th>Domain Type</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Business Glossary</td>
+<td>Business terms and definitions</td>
+</tr>
+<tr>
+<td>Data Dictionary</td>
+<td>Technical data asset documentation</td>
+</tr>
+<tr>
+<td>Policy Domain</td>
+<td>Data policies and rules</td>
+</tr>
+<tr>
+<td>Technology Asset Domain</td>
+<td>Databases, systems, applications</td>
+</tr>
+</tbody>
+</table>
+<h3 id="asset">Asset</h3>
+<p>The fundamental object in Collibra. An asset has a type, attributes, relations, and a workflow status.</p>
+<p>Common asset types:</p>
+<table>
+<thead>
+<tr>
+<th>Asset Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Business Term</td>
+<td>Defined business concept (e.g. "Net Revenue")</td>
+</tr>
+<tr>
+<td>Data Element</td>
+<td>A column or field in a system</td>
+</tr>
+<tr>
+<td>Data Set</td>
+<td>A table, file, or API response</td>
+</tr>
+<tr>
+<td>Report</td>
+<td>A BI report or dashboard</td>
+</tr>
+<tr>
+<td>System</td>
+<td>A source or target application</td>
+</tr>
+<tr>
+<td>Data Policy</td>
+<td>A governance rule</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="business-glossary">Business Glossary</h2>
+<p>The Business Glossary stores approved, defined business terms. Each term has:</p>
+<ul>
+<li><strong>Name</strong> and <strong>Definition</strong></li>
+<li><strong>Owner</strong> (accountable person)</li>
+<li><strong>Steward</strong> (day-to-day manager)</li>
+<li><strong>Status</strong> (Draft → Under Review → Approved → Deprecated)</li>
+<li><strong>Related terms</strong> (synonyms, broader/narrower terms)</li>
+<li><strong>Mapped data elements</strong> (the physical columns that represent this term)</li>
+</ul>
+<h3 id="why-it-matters">Why it matters</h3>
+<p>A consistent glossary removes ambiguity. When a report says "Active Customers", the glossary definition specifies exactly which rows qualify — preventing different teams from computing the same metric differently.</p>
+<hr />
+<h2 id="data-catalog">Data Catalog</h2>
+<p>The Data Catalog provides a searchable inventory of all data assets. Users can:</p>
+<ul>
+<li>Search and discover datasets by keyword, tag, or domain.</li>
+<li>See data lineage from source systems to BI reports.</li>
+<li>Review data quality scores.</li>
+<li>Request access directly from the catalog.</li>
+</ul>
+<h3 id="connecting-collibra-to-databricks-unity-catalog">Connecting Collibra to Databricks Unity Catalog</h3>
+<p>Collibra provides a native <strong>Databricks Unity Catalog connector</strong> that auto-harvests:</p>
+<ul>
+<li>Catalogs, schemas, tables, views, and columns from Unity Catalog.</li>
+<li>Column-level data lineage tracked by Unity Catalog.</li>
+<li>Tags and classifications applied in Databricks.</li>
+</ul>
+<p><strong>Setup steps:</strong></p>
+<ol>
+<li>In Collibra, go to <strong>Connect</strong> → <strong>Connections</strong> → <strong>Add Connection</strong>.</li>
+<li>Select <strong>Databricks Unity Catalog</strong> connector.</li>
+<li>Provide: workspace URL, personal access token (or service principal), catalog scope.</li>
+<li>Schedule ingestion (full or incremental).</li>
+<li>Map harvested assets to Collibra domains and communities.</li>
+</ol>
+<hr />
+<h2 id="data-lineage">Data Lineage</h2>
+<p>Collibra visualises end-to-end lineage: from raw source tables through transformations to final reports.</p>
+<ul>
+<li><strong>Technical lineage</strong>: column-to-column mapping captured by connectors (Databricks, dbt, JDBC).</li>
+<li><strong>Business lineage</strong>: logical flow from source systems to business reports.</li>
+<li><strong>Impact analysis</strong>: see what downstream assets are affected when an upstream table changes.</li>
+</ul>
+<hr />
+<h2 id="data-stewardship">Data Stewardship</h2>
+<p>Data stewards are responsible for the quality and governance of a set of assets.</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data Owner</td>
+<td>Accountable for the data domain; approves policy changes</td>
+</tr>
+<tr>
+<td>Data Steward</td>
+<td>Day-to-day curation; approves asset definitions</td>
+</tr>
+<tr>
+<td>Data Custodian</td>
+<td>Technical owner; manages access and storage</td>
+</tr>
+</tbody>
+</table>
+<p>Stewards work through <strong>workflows</strong> (approval chains) in Collibra to promote assets from Draft to Approved.</p>
+<hr />
+<h2 id="data-quality">Data Quality</h2>
+<p>Collibra DQ (formerly Owl Analytics) integrates data quality rules with catalog assets.</p>
+<ul>
+<li>Define rules on datasets (completeness, uniqueness, range checks, regex patterns).</li>
+<li>Run quality scans on a schedule or triggered by pipeline completion.</li>
+<li>Attach quality scores to catalog assets — visible to consumers.</li>
+<li>Set thresholds that trigger alerts or block pipeline promotion.</li>
+</ul>
+<hr />
+<h2 id="policies-and-data-usage">Policies and Data Usage</h2>
+<p>Collibra Policy Manager defines:</p>
+<ul>
+<li><strong>Data classifications</strong> (Public, Internal, Confidential, Restricted).</li>
+<li><strong>Retention policies</strong> (how long data is kept).</li>
+<li><strong>Usage policies</strong> (who can use data, for what purpose).</li>
+<li><strong>Privacy policies</strong> (GDPR, CCPA obligations).</li>
+</ul>
+<p>See <a href="../data_usage/">data_usage.md</a> and <a href="../dsa/">dsa.md</a> for how policies translate into access agreements.</p>
+<hr />
+<h2 id="rest-api">REST API</h2>
+<pre><code class="language-bash"># Authenticate (basic auth or OAuth)
+TOKEN=$(curl -s -X POST https://your-org.collibra.com/rest/2.0/auth/sessions \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;username&quot;:&quot;api_user&quot;,&quot;password&quot;:&quot;&lt;password&gt;&quot;}' | jq -r '.csrfToken')
+
+# Search assets
+curl -X GET &quot;https://your-org.collibra.com/rest/2.0/assets?name=payments&amp;nameMatchMode=ANYWHERE&quot; \
+  -H &quot;Authorization: Bearer $TOKEN&quot;
+
+# Get asset details
+curl -X GET &quot;https://your-org.collibra.com/rest/2.0/assets/&lt;asset-id&gt;&quot; \
+  -H &quot;Authorization: Bearer $TOKEN&quot;
+</code></pre>
+<p>Python SDK:</p>
+<pre><code class="language-python">from collibra_core import ApiClient, Configuration, AssetsApi
+
+config = Configuration(host=&quot;https://your-org.collibra.com/rest/2.0&quot;)
+config.username = &quot;api_user&quot;
+config.password = &quot;&lt;password&gt;&quot;
+
+with ApiClient(config) as client:
+    api = AssetsApi(client)
+    result = api.find_assets(name=&quot;payments&quot;, name_match_mode=&quot;ANYWHERE&quot;)
+    for asset in result.results:
+        print(asset.name, asset.type.name)
+</code></pre>
+<hr />
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="../dsa/">dsa.md</a> — Data Sharing / Stewardship Agreements</li>
+<li><a href="../data_usage/">data_usage.md</a> — Data usage policies and classifications</li>
+<li><a href="../../databricks/unity_catalog/">unity_catalog.md</a> — Databricks Unity Catalog</li>
+<li><a href="../../databricks/permissions/">permissions.md</a> — Unity Catalog GRANT model</li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../" class="btn btn-neutral float-left" title="Overview"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../dsa/" class="btn btn-neutral float-right" title="Data Sharing & Stewardship (DSA)">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../dsa/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

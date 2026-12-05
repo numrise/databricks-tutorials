@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Data Sharing & Stewardship (DSA) - Databricks Tutorials</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Data Sharing \u0026 Stewardship (DSA)";
+        var mkdocs_page_input_path = "governance/dsa.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> Databricks Tutorials
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Spark</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../spark/">Getting Started</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../spark/01-installation-setup/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../spark/02-spark-fundamentals/">Fundamentals</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../spark/03-rdds-vs-dataframes/">RDDs vs DataFrames</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../spark/04-working-with-dataframes/">Working with DataFrames</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../spark/05-spark-sql-basics/">Spark SQL</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../spark/06-reading-writing-data/">Reading & Writing Data</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../spark/performance-tuning/">Performance Tuning</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Databricks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../databricks/">Getting Started</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../databricks/setup/">Setup</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../databricks/workspace/">Workspace & Clusters</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../databricks/notebooks/">Notebooks</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../databricks/unity_catalog/">Unity Catalog</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../databricks/permissions/">Permissions & Access Control</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../databricks/terraform/">Terraform</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Azure Databricks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../azure-databricks/">Getting Started</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../azure-databricks/setup/">Setup on Azure</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../azure-databricks/integration/">Integration</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../azure-databricks/cost/">Cost Optimization</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Data Governance</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../collibra/">Collibra</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Data Sharing & Stewardship (DSA)</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#why-dsas-matter">Why DSAs Matter</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#types">Types</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#data-sharing-agreement">Data Sharing Agreement</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#data-stewardship-agreement">Data Stewardship Agreement</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#key-elements-of-a-dsa">Key Elements of a DSA</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#data-classification-levels">Data Classification Levels</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#dsa-lifecycle">DSA Lifecycle</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#dsa-and-technical-controls">DSA and Technical Controls</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#dsa-in-collibra">DSA in Collibra</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#gdpr-considerations">GDPR Considerations</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#template-outline">Template Outline</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#related">Related</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../data_usage/">Data Usage Policies</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Guides</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guides/setup/">Setup Guide</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guides/troubleshooting/">Troubleshooting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guides/resources/">Resources</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guides/best-practices/">Best Practices</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Reference</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="" href="../../CONTRIBUTING.md">Contributing</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="../../MIGRATION_SUMMARY.md">Migration Summary</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="../../PROJECT_COMPLETION.md">Completion Report</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../about/">About</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">Databricks Tutorials</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Data Governance</li>
+      <li class="breadcrumb-item active">Data Sharing & Stewardship (DSA)</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="data-sharing-stewardship-agreements-dsa">Data Sharing &amp; Stewardship Agreements (DSA)</h1>
+<p>A <strong>Data Sharing Agreement (DSA)</strong> (also called a <strong>Data Stewardship Agreement</strong> in some organisations) is a formal contract that governs the terms under which data is shared between two or more parties. It defines who is responsible for data, how it may be used, and what obligations each party holds.</p>
+<hr />
+<h2 id="why-dsas-matter">Why DSAs Matter</h2>
+<ul>
+<li><strong>Legal protection</strong>: establishes liability and responsibilities clearly.</li>
+<li><strong>Regulatory compliance</strong>: required or strongly recommended under GDPR, HIPAA, CCPA, and other frameworks.</li>
+<li><strong>Trust</strong>: data consumers know exactly what they are allowed to do with data.</li>
+<li><strong>Governance</strong>: makes data access auditable and revocable.</li>
+</ul>
+<hr />
+<h2 id="types">Types</h2>
+<h3 id="data-sharing-agreement">Data Sharing Agreement</h3>
+<p>Governs the <strong>transfer of data from one organisation (or team) to another</strong>.</p>
+<p>Use when:
+- Sharing data with an external partner, vendor, or regulator.
+- Providing data to a subsidiary or affiliate.
+- Receiving data from a third-party provider.</p>
+<h3 id="data-stewardship-agreement">Data Stewardship Agreement</h3>
+<p>Defines the <strong>responsibilities of a data steward</strong> within an organisation for a specific data domain or dataset.</p>
+<p>Use when:
+- Assigning ownership of a data domain (e.g. "HR is the steward of employee data").
+- Formalising the obligations of a data owner in a data governance programme.</p>
+<hr />
+<h2 id="key-elements-of-a-dsa">Key Elements of a DSA</h2>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Parties</strong></td>
+<td>Full legal names of the data provider and data recipient</td>
+</tr>
+<tr>
+<td><strong>Purpose</strong></td>
+<td>The specific, stated purpose for which the data is shared</td>
+</tr>
+<tr>
+<td><strong>Data description</strong></td>
+<td>What data is included (fields, date ranges, volume)</td>
+</tr>
+<tr>
+<td><strong>Data classification</strong></td>
+<td>Sensitivity level (Public, Internal, Confidential, Restricted)</td>
+</tr>
+<tr>
+<td><strong>Permitted use</strong></td>
+<td>Explicit list of allowed activities</td>
+</tr>
+<tr>
+<td><strong>Prohibited use</strong></td>
+<td>Activities that are explicitly forbidden</td>
+</tr>
+<tr>
+<td><strong>Retention period</strong></td>
+<td>How long the recipient may hold the data</td>
+</tr>
+<tr>
+<td><strong>Deletion obligations</strong></td>
+<td>How and when data must be deleted at end of agreement</td>
+</tr>
+<tr>
+<td><strong>Security requirements</strong></td>
+<td>Encryption, access controls, audit logging obligations</td>
+</tr>
+<tr>
+<td><strong>Sub-processing</strong></td>
+<td>Whether the recipient may share the data with third parties</td>
+</tr>
+<tr>
+<td><strong>Breach notification</strong></td>
+<td>Timelines and procedures for reporting data breaches</td>
+</tr>
+<tr>
+<td><strong>Governing law</strong></td>
+<td>Jurisdiction</td>
+</tr>
+<tr>
+<td><strong>Term and termination</strong></td>
+<td>Duration of the agreement and conditions for early termination</td>
+</tr>
+<tr>
+<td><strong>Signatures</strong></td>
+<td>Authorised signatories from each party</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="data-classification-levels">Data Classification Levels</h2>
+<p>Most DSAs reference a classification scheme. A common four-tier model:</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Description</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Public</strong></td>
+<td>Approved for public release</td>
+<td>Press releases, public APIs</td>
+</tr>
+<tr>
+<td><strong>Internal</strong></td>
+<td>For employees only</td>
+<td>Internal reports, org charts</td>
+</tr>
+<tr>
+<td><strong>Confidential</strong></td>
+<td>Restricted to authorised roles</td>
+<td>Customer PII, financial data</td>
+</tr>
+<tr>
+<td><strong>Restricted</strong></td>
+<td>Highest sensitivity; strict need-to-know</td>
+<td>Health records, credentials</td>
+</tr>
+</tbody>
+</table>
+<p>Classification level determines the security controls required in the agreement.</p>
+<hr />
+<h2 id="dsa-lifecycle">DSA Lifecycle</h2>
+<pre><code class="language-text">1. Request       — Data consumer submits a request with stated purpose
+2. Review        — Data owner and legal review the request
+3. Negotiation   — Agree terms (permitted use, retention, security)
+4. Approval      — Sign-off from data owner, legal, DPO if PII involved
+5. Provisioning  — Access granted (Databricks GRANT, Collibra access workflow)
+6. Active use    — Consumer uses data within agreed terms
+7. Review/Renew  — Periodic re-certification that use is still valid
+8. Termination   — Access revoked, data deleted, audit trail retained
+</code></pre>
+<hr />
+<h2 id="dsa-and-technical-controls">DSA and Technical Controls</h2>
+<p>A signed DSA should translate directly into technical controls. Mapping:</p>
+<table>
+<thead>
+<tr>
+<th>DSA clause</th>
+<th>Technical implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Permitted use: analytics only</td>
+<td>GRANT SELECT — no MODIFY</td>
+</tr>
+<tr>
+<td>Retention: 90 days</td>
+<td>Automated Delta table lifecycle / VACUUM policy</td>
+</tr>
+<tr>
+<td>PII must be masked</td>
+<td>Column mask via Unity Catalog dynamic view</td>
+</tr>
+<tr>
+<td>Access limited to team X</td>
+<td>Databricks account group GRANT</td>
+</tr>
+<tr>
+<td>Audit logging required</td>
+<td>Databricks audit logs → Azure Monitor</td>
+</tr>
+<tr>
+<td>Sub-processing prohibited</td>
+<td>No GRANT to other principals</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="dsa-in-collibra">DSA in Collibra</h2>
+<p>Collibra Policy Manager can store and manage DSAs as governed assets:</p>
+<ol>
+<li>Create a <strong>Policy Domain</strong> for agreements.</li>
+<li>Create an <strong>Agreement</strong> asset type with fields matching the DSA elements above.</li>
+<li>Attach the agreement to the relevant data assets (tables, schemas).</li>
+<li>Link the agreement to the groups or users it applies to.</li>
+<li>Trigger a <strong>workflow</strong> for approval and periodic review.</li>
+<li>Use Collibra's <strong>data access governance</strong> module to link agreement approval to automated access provisioning.</li>
+</ol>
+<hr />
+<h2 id="gdpr-considerations">GDPR Considerations</h2>
+<p>For data involving EU residents:</p>
+<ul>
+<li>A DSA between two independent controllers is a <strong>Data Sharing Agreement</strong>.</li>
+<li>A DSA between a controller and a processor is a <strong>Data Processing Agreement (DPA)</strong> — required by GDPR Article 28.</li>
+<li>Include lawful basis for processing, data subject rights obligations, and DPA transfer mechanisms (SCCs, adequacy decision).</li>
+</ul>
+<hr />
+<h2 id="template-outline">Template Outline</h2>
+<pre><code>DATA SHARING AGREEMENT
+
+Between: [Provider Name] (&quot;Provider&quot;)
+And:     [Recipient Name] (&quot;Recipient&quot;)
+Date:    [Date]
+
+1. Purpose
+   The Provider agrees to share [describe data] for the purpose of [specific purpose].
+
+2. Data Description
+   [List fields, date range, estimated volume]
+
+3. Permitted and Prohibited Uses
+   Permitted:  [list]
+   Prohibited: [list] — including onward sharing, commercial use, re-identification
+
+4. Data Classification: [Public | Internal | Confidential | Restricted]
+
+5. Security Requirements
+   - Encryption in transit (TLS 1.2+) and at rest (AES-256)
+   - Access limited to [named roles or groups]
+   - Multi-factor authentication required
+
+6. Retention and Deletion
+   Data to be deleted within [X] days of [event or end date].
+
+7. Breach Notification
+   Recipient must notify Provider within 72 hours of discovering a breach.
+
+8. Term
+   This agreement is effective from [start date] to [end date], renewable by mutual consent.
+
+Signed:
+Provider: _________________________ Date: _______
+Recipient: ________________________ Date: _______
+</code></pre>
+<hr />
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="../data_usage/">data_usage.md</a> — Data usage policies</li>
+<li><a href="../collibra/">collibra.md</a> — Managing agreements in Collibra</li>
+<li><a href="../../databricks/permissions/">permissions.md</a> — Implementing access controls in Unity Catalog</li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../collibra/" class="btn btn-neutral float-left" title="Collibra"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../data_usage/" class="btn btn-neutral float-right" title="Data Usage Policies">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../collibra/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../data_usage/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

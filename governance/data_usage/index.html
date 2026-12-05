@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Data Usage Policies - Databricks Tutorials</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Data Usage Policies";
+        var mkdocs_page_input_path = "governance/data_usage.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> Databricks Tutorials
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Spark</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../spark/">Getting Started</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../spark/01-installation-setup/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../spark/02-spark-fundamentals/">Fundamentals</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../spark/03-rdds-vs-dataframes/">RDDs vs DataFrames</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../spark/04-working-with-dataframes/">Working with DataFrames</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../spark/05-spark-sql-basics/">Spark SQL</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../spark/06-reading-writing-data/">Reading & Writing Data</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../spark/performance-tuning/">Performance Tuning</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Databricks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../databricks/">Getting Started</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../databricks/setup/">Setup</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../databricks/workspace/">Workspace & Clusters</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../databricks/notebooks/">Notebooks</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../databricks/unity_catalog/">Unity Catalog</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../databricks/permissions/">Permissions & Access Control</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../databricks/terraform/">Terraform</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Azure Databricks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../azure-databricks/">Getting Started</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../azure-databricks/setup/">Setup on Azure</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../azure-databricks/integration/">Integration</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../azure-databricks/cost/">Cost Optimization</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Data Governance</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../collibra/">Collibra</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dsa/">Data Sharing & Stewardship (DSA)</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Data Usage Policies</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#why-data-usage-governance">Why Data Usage Governance?</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#data-classification">Data Classification</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#data-usage-purposes">Data Usage Purposes</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#access-control-principles">Access Control Principles</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#least-privilege">Least privilege</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#need-to-know">Need-to-know</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#time-limited-access">Time-limited access</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#separation-of-duties">Separation of duties</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#pii-and-sensitive-data-handling">PII and Sensitive Data Handling</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#identifying-pii">Identifying PII</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#pseudonymisation">Pseudonymisation</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#anonymisation">Anonymisation</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#column-masking-unity-catalog">Column masking (Unity Catalog)</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#data-retention">Data Retention</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#audit-logging">Audit Logging</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#data-usage-request-process">Data Usage Request Process</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#data-usage-policy-summary-checklist">Data Usage Policy: Summary Checklist</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#related">Related</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Guides</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guides/setup/">Setup Guide</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guides/troubleshooting/">Troubleshooting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guides/resources/">Resources</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guides/best-practices/">Best Practices</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Reference</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="" href="../../CONTRIBUTING.md">Contributing</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="../../MIGRATION_SUMMARY.md">Migration Summary</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="../../PROJECT_COMPLETION.md">Completion Report</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../about/">About</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">Databricks Tutorials</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Data Governance</li>
+      <li class="breadcrumb-item active">Data Usage Policies</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="data-usage">Data Usage</h1>
+<p>Data usage governance defines the rules, processes, and controls that determine how data assets may be accessed, processed, and distributed across an organisation. It translates abstract policies into operational controls.</p>
+<hr />
+<h2 id="why-data-usage-governance">Why Data Usage Governance?</h2>
+<ul>
+<li><strong>Regulatory compliance</strong>: GDPR, HIPAA, CCPA, PCI DSS impose specific obligations on how data is handled.</li>
+<li><strong>Risk management</strong>: uncontrolled data use creates exposure to breaches, fines, and reputational harm.</li>
+<li><strong>Trust</strong>: data consumers know what they are allowed to do; data owners retain control.</li>
+<li><strong>Efficiency</strong>: clear policies reduce the time spent resolving access disputes.</li>
+</ul>
+<hr />
+<h2 id="data-classification">Data Classification</h2>
+<p>Classification is the foundation of data usage governance. Every data asset should have a classification that drives the controls applied to it.</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Description</th>
+<th>Example Data</th>
+<th>Typical Controls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Public</strong></td>
+<td>Safe for external release</td>
+<td>Marketing copy, public reports</td>
+<td>No special controls</td>
+</tr>
+<tr>
+<td><strong>Internal</strong></td>
+<td>For employees only</td>
+<td>Internal KPIs, org charts</td>
+<td>Authentication, no external sharing</td>
+</tr>
+<tr>
+<td><strong>Confidential</strong></td>
+<td>Restricted to specific roles</td>
+<td>Customer PII, financial records</td>
+<td>RBAC, column masking, audit logging</td>
+</tr>
+<tr>
+<td><strong>Restricted</strong></td>
+<td>Highest sensitivity</td>
+<td>Health data, credentials, legal holds</td>
+<td>Strict RBAC, encryption, MFA, DSA required</td>
+</tr>
+</tbody>
+</table>
+<p>Apply classification in Databricks using Unity Catalog tags:</p>
+<pre><code class="language-sql">ALTER TABLE prod.customers.profiles
+SET TAGS ('classification' = 'confidential', 'pii' = 'true');
+
+ALTER TABLE prod.customers.profiles
+ALTER COLUMN email
+SET TAGS ('pii_type' = 'email', 'classification' = 'restricted');
+</code></pre>
+<hr />
+<h2 id="data-usage-purposes">Data Usage Purposes</h2>
+<p>A <strong>purpose</strong> describes why data is being accessed. Limiting use to stated purposes is required by GDPR's <em>purpose limitation</em> principle and is good practice regardless of jurisdiction.</p>
+<p>Common purposes:</p>
+<table>
+<thead>
+<tr>
+<th>Purpose Code</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>analytics</code></td>
+<td>Aggregate analysis, no individual-level output</td>
+</tr>
+<tr>
+<td><code>reporting</code></td>
+<td>Producing scheduled business reports</td>
+</tr>
+<tr>
+<td><code>ml-training</code></td>
+<td>Training machine learning models</td>
+</tr>
+<tr>
+<td><code>operations</code></td>
+<td>Operational processing (order fulfilment, billing)</td>
+</tr>
+<tr>
+<td><code>audit</code></td>
+<td>Compliance and internal audit activities</td>
+</tr>
+<tr>
+<td><code>product</code></td>
+<td>Building or improving a product or service</td>
+</tr>
+<tr>
+<td><code>research</code></td>
+<td>Academic or market research (anonymised or consented)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="access-control-principles">Access Control Principles</h2>
+<h3 id="least-privilege">Least privilege</h3>
+<p>Grant only the privileges needed for the stated purpose. Never grant <code>ALL PRIVILEGES</code> to routine service accounts or analyst users.</p>
+<pre><code class="language-sql">-- Correct: read-only for analytics
+GRANT USE CATALOG ON CATALOG prod TO `analysts`;
+GRANT USE SCHEMA  ON SCHEMA prod.sales TO `analysts`;
+GRANT SELECT      ON TABLE prod.sales.orders TO `analysts`;
+
+-- Avoid: over-provisioned
+GRANT ALL PRIVILEGES ON CATALOG prod TO `analysts`;
+</code></pre>
+<h3 id="need-to-know">Need-to-know</h3>
+<p>Access should be limited to those with a legitimate business need, not based on seniority or convenience.</p>
+<h3 id="time-limited-access">Time-limited access</h3>
+<p>Temporary access for a project should be revoked when the project ends. Use Databricks service principals with rotating credentials rather than permanent personal tokens.</p>
+<h3 id="separation-of-duties">Separation of duties</h3>
+<p>The team that owns data should not also be the team that approves their own access requests. Use a data steward or governance committee as an independent approver.</p>
+<hr />
+<h2 id="pii-and-sensitive-data-handling">PII and Sensitive Data Handling</h2>
+<h3 id="identifying-pii">Identifying PII</h3>
+<p>PII (Personally Identifiable Information) includes any data that can identify a natural person: name, email, address, phone number, IP address, device ID, national ID number, health data, biometric data.</p>
+<p>Tag PII columns in Unity Catalog:</p>
+<pre><code class="language-sql">ALTER TABLE prod.customers.profiles
+ALTER COLUMN email
+SET TAGS ('pii_type' = 'email');
+
+ALTER TABLE prod.customers.profiles
+ALTER COLUMN national_id
+SET TAGS ('pii_type' = 'national_id', 'classification' = 'restricted');
+</code></pre>
+<h3 id="pseudonymisation">Pseudonymisation</h3>
+<p>Replace direct identifiers with a reversible token. The mapping table is held separately under strict access control.</p>
+<pre><code class="language-sql">-- Pseudonymised table (safe for analytics)
+CREATE TABLE prod.analytics.customer_events AS
+SELECT
+    sha2(customer_id, 256) AS customer_token,  -- hashed, not reversible
+    event_type,
+    event_timestamp
+FROM prod.raw.customer_events;
+</code></pre>
+<h3 id="anonymisation">Anonymisation</h3>
+<p>Remove or generalise data to the point where re-identification is not reasonably possible. Anonymised data is outside GDPR scope.</p>
+<p>Techniques: generalisation (age band instead of DOB), suppression, noise addition, k-anonymity.</p>
+<h3 id="column-masking-unity-catalog">Column masking (Unity Catalog)</h3>
+<p>See <a href="../../databricks/permissions/#row-and-column-security">permissions.md</a> for implementation.</p>
+<hr />
+<h2 id="data-retention">Data Retention</h2>
+<p>Retaining data longer than necessary increases compliance risk and storage cost.</p>
+<table>
+<thead>
+<tr>
+<th>Data type</th>
+<th>Suggested retention</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transaction records</td>
+<td>7 years (financial regulations)</td>
+</tr>
+<tr>
+<td>Web/app logs</td>
+<td>90 days (operational) to 2 years (security)</td>
+</tr>
+<tr>
+<td>Marketing consent records</td>
+<td>Duration of consent + 3 years</td>
+</tr>
+<tr>
+<td>Employee data</td>
+<td>Duration of employment + statutory period</td>
+</tr>
+<tr>
+<td>Anonymised analytics</td>
+<td>No limit</td>
+</tr>
+</tbody>
+</table>
+<p>Implement retention in Delta Lake:</p>
+<pre><code class="language-sql">-- Set table property for retention awareness
+ALTER TABLE prod.raw.events
+SET TBLPROPERTIES ('retention_days' = '90');
+
+-- Clean up old data
+DELETE FROM prod.raw.events
+WHERE event_date &lt; CURRENT_DATE - INTERVAL 90 DAYS;
+
+-- VACUUM removes files no longer referenced (set delta.deletedFileRetentionDuration first)
+VACUUM prod.raw.events RETAIN 168 HOURS;
+</code></pre>
+<hr />
+<h2 id="audit-logging">Audit Logging</h2>
+<p>All access to sensitive data should be logged. Databricks workspace audit logs capture:</p>
+<ul>
+<li>Who accessed which table and when.</li>
+<li>What query was executed.</li>
+<li>Whether downloads occurred.</li>
+</ul>
+<p>Enable and route audit logs:</p>
+<pre><code class="language-hcl"># Terraform: enable diagnostic settings on the Databricks workspace
+resource &quot;azurerm_monitor_diagnostic_setting&quot; &quot;databricks&quot; {
+  name                       = &quot;databricks-audit&quot;
+  target_resource_id         = azurerm_databricks_workspace.this.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.this.id
+
+  enabled_log {
+    category = &quot;dbfs&quot;
+  }
+
+  enabled_log {
+    category = &quot;clusters&quot;
+  }
+
+  enabled_log {
+    category = &quot;accounts&quot;
+  }
+}
+</code></pre>
+<p>Query audit logs in Log Analytics:</p>
+<pre><code class="language-kusto">DatabricksAccounts
+| where ActionName == &quot;getData&quot; or ActionName == &quot;runCommand&quot;
+| where TimeGenerated &gt; ago(7d)
+| project TimeGenerated, UserIdentity, ActionName, RequestParams
+| order by TimeGenerated desc
+</code></pre>
+<hr />
+<h2 id="data-usage-request-process">Data Usage Request Process</h2>
+<p>A standard process for approving data access requests:</p>
+<pre><code class="language-text">1. Requestor submits request
+   - Dataset / table requested
+   - Purpose (from approved purpose list)
+   - Duration
+   - Justification
+
+2. Data steward reviews
+   - Is the stated purpose valid?
+   - Is there a DSA in place if cross-team/external?
+   - Is the request within the data classification policy?
+
+3. Approval / rejection
+   - Approved: access provisioned via Databricks GRANT or group membership
+   - Rejected: reason documented
+
+4. Access provisioned (automated where possible)
+
+5. Periodic re-certification
+   - Access reviewed every 90 days or on project completion
+
+6. Revocation
+   - Access removed; deletion confirmed if required by DSA
+</code></pre>
+<hr />
+<h2 id="data-usage-policy-summary-checklist">Data Usage Policy: Summary Checklist</h2>
+<ul>
+<li>[ ] All tables have a classification tag (<code>public</code>, <code>internal</code>, <code>confidential</code>, <code>restricted</code>).</li>
+<li>[ ] PII columns tagged with <code>pii_type</code>.</li>
+<li>[ ] Column masks applied to restricted columns.</li>
+<li>[ ] No user has <code>ALL PRIVILEGES</code> without documented justification.</li>
+<li>[ ] Service principal tokens rotated at least every 90 days.</li>
+<li>[ ] Retention periods defined and enforced for all confidential/restricted tables.</li>
+<li>[ ] Audit logging enabled and retained for minimum 1 year.</li>
+<li>[ ] A DSA is in place for all cross-team or external data sharing.</li>
+<li>[ ] Access requests documented and approved before provisioning.</li>
+<li>[ ] Quarterly access re-certification scheduled.</li>
+</ul>
+<hr />
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="../dsa/">dsa.md</a> — Data Sharing &amp; Stewardship Agreements</li>
+<li><a href="../collibra/">collibra.md</a> — Enforcing usage policies in Collibra</li>
+<li><a href="../../databricks/permissions/">permissions.md</a> — Unity Catalog GRANT reference</li>
+<li><a href="../../databricks/unity_catalog/">unity_catalog.md</a> — Tagging and classification in Unity Catalog</li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../dsa/" class="btn btn-neutral float-left" title="Data Sharing & Stewardship (DSA)"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../../guides/setup/" class="btn btn-neutral float-right" title="Setup Guide">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../dsa/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../../guides/setup/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

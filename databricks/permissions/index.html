@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Permissions & Access Control - Databricks Tutorials</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Permissions \u0026 Access Control";
+        var mkdocs_page_input_path = "databricks/permissions.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> Databricks Tutorials
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Spark</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../spark/">Getting Started</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../spark/01-installation-setup/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../spark/02-spark-fundamentals/">Fundamentals</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../spark/03-rdds-vs-dataframes/">RDDs vs DataFrames</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../spark/04-working-with-dataframes/">Working with DataFrames</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../spark/05-spark-sql-basics/">Spark SQL</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../spark/06-reading-writing-data/">Reading & Writing Data</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../spark/performance-tuning/">Performance Tuning</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Databricks</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../">Getting Started</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../setup/">Setup</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../workspace/">Workspace & Clusters</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../notebooks/">Notebooks</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../unity_catalog/">Unity Catalog</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Permissions & Access Control</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#securable-object-hierarchy">Securable Object Hierarchy</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#privilege-reference">Privilege Reference</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#catalog-privileges">Catalog privileges</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#schema-privileges">Schema privileges</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#table-privileges">Table privileges</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#other-privileges">Other privileges</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#grant-statement">GRANT Statement</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#typical-access-pattern">Typical access pattern</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#grant-on-a-schema-all-tables">Grant on a schema (all tables)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#grant-create-privileges-for-data-engineers">Grant CREATE privileges for data engineers</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#grant-all-privileges">Grant ALL PRIVILEGES</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#revoke-statement">REVOKE Statement</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#show-grants">SHOW GRANTS</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#manage-privilege">MANAGE Privilege</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#use-catalog-and-use-schema">USE CATALOG and USE SCHEMA</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#groups">Groups</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#account-groups-vs-workspace-local-groups">Account Groups vs Workspace-Local Groups</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#creating-account-groups-ui">Creating Account Groups (UI)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#creating-groups-via-databricks-cli">Creating Groups via Databricks CLI</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#nesting-groups">Nesting Groups</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#workspace-local-groups">Workspace-Local Groups</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#common-patterns">Common Patterns</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#read-only-analyst-role">Read-only analyst role</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#data-engineer-role-write-access">Data engineer role (write access)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#data-owner-steward-can-delegate">Data owner / steward (can delegate)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#service-principal-for-a-pipeline">Service principal for a pipeline</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#row-and-column-security">Row and Column Security</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#related">Related</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../terraform/">Terraform</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Azure Databricks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../azure-databricks/">Getting Started</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../azure-databricks/setup/">Setup on Azure</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../azure-databricks/integration/">Integration</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../azure-databricks/cost/">Cost Optimization</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Data Governance</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../governance/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../governance/collibra/">Collibra</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../governance/dsa/">Data Sharing & Stewardship (DSA)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../governance/data_usage/">Data Usage Policies</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Guides</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guides/setup/">Setup Guide</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guides/troubleshooting/">Troubleshooting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guides/resources/">Resources</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guides/best-practices/">Best Practices</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Reference</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="" href="../../CONTRIBUTING.md">Contributing</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="../../MIGRATION_SUMMARY.md">Migration Summary</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="../../PROJECT_COMPLETION.md">Completion Report</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../about/">About</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">Databricks Tutorials</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Databricks</li>
+      <li class="breadcrumb-item active">Permissions & Access Control</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="databricks-permissions-access-control">Databricks Permissions &amp; Access Control</h1>
+<p>Unity Catalog uses a privilege model where access to securable objects is granted via SQL <code>GRANT</code> statements, the Databricks UI, or Terraform. This page covers the full model: object types, privilege types, group concepts, and common patterns.</p>
+<ul>
+<li><a href="https://docs.databricks.com/en/data-governance/unity-catalog/manage-privileges/privileges.html">Unity Catalog privileges reference</a></li>
+<li><a href="https://docs.databricks.com/en/admin/users-groups/groups.html">Groups documentation</a></li>
+</ul>
+<hr />
+<h2 id="securable-object-hierarchy">Securable Object Hierarchy</h2>
+<p>Privileges flow down the hierarchy. A privilege granted on a catalog is not automatically inherited by schemas or tables — each level must be granted separately (with the exception of <code>ALL PRIVILEGES</code>).</p>
+<pre><code class="language-text">Metastore
+  └── Catalog         ← USE CATALOG, CREATE SCHEMA, CREATE CATALOG, ...
+        └── Schema    ← USE SCHEMA, CREATE TABLE, CREATE VIEW, ...
+              ├── Table    ← SELECT, MODIFY, ...
+              ├── View     ← SELECT
+              ├── Volume   ← READ VOLUME, WRITE VOLUME
+              └── Function ← EXECUTE
+</code></pre>
+<hr />
+<h2 id="privilege-reference">Privilege Reference</h2>
+<h3 id="catalog-privileges">Catalog privileges</h3>
+<table>
+<thead>
+<tr>
+<th>Privilege</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>USE CATALOG</code></td>
+<td>Required to access any object within the catalog</td>
+</tr>
+<tr>
+<td><code>CREATE SCHEMA</code></td>
+<td>Create new schemas in the catalog</td>
+</tr>
+<tr>
+<td><code>CREATE CONNECTION</code></td>
+<td>Create connections to external systems</td>
+</tr>
+<tr>
+<td><code>ALL PRIVILEGES</code></td>
+<td>Grants all current and future privileges</td>
+</tr>
+</tbody>
+</table>
+<h3 id="schema-privileges">Schema privileges</h3>
+<table>
+<thead>
+<tr>
+<th>Privilege</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>USE SCHEMA</code></td>
+<td>Required to access any object within the schema</td>
+</tr>
+<tr>
+<td><code>CREATE TABLE</code></td>
+<td>Create managed or external tables</td>
+</tr>
+<tr>
+<td><code>CREATE VIEW</code></td>
+<td>Create views</td>
+</tr>
+<tr>
+<td><code>CREATE VOLUME</code></td>
+<td>Create volumes</td>
+</tr>
+<tr>
+<td><code>CREATE FUNCTION</code></td>
+<td>Create SQL or Python functions</td>
+</tr>
+<tr>
+<td><code>EXECUTE</code></td>
+<td>Run functions in the schema</td>
+</tr>
+<tr>
+<td><code>ALL PRIVILEGES</code></td>
+<td>Grants all schema-level privileges</td>
+</tr>
+</tbody>
+</table>
+<h3 id="table-privileges">Table privileges</h3>
+<table>
+<thead>
+<tr>
+<th>Privilege</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SELECT</code></td>
+<td>Read rows from the table</td>
+</tr>
+<tr>
+<td><code>MODIFY</code></td>
+<td>Insert, update, delete rows</td>
+</tr>
+<tr>
+<td><code>ALL PRIVILEGES</code></td>
+<td>SELECT + MODIFY</td>
+</tr>
+</tbody>
+</table>
+<h3 id="other-privileges">Other privileges</h3>
+<table>
+<thead>
+<tr>
+<th>Privilege</th>
+<th>Object</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>READ VOLUME</code></td>
+<td>Volume</td>
+<td>Read files from a volume</td>
+</tr>
+<tr>
+<td><code>WRITE VOLUME</code></td>
+<td>Volume</td>
+<td>Write files to a volume</td>
+</tr>
+<tr>
+<td><code>EXECUTE</code></td>
+<td>Function</td>
+<td>Call the function</td>
+</tr>
+<tr>
+<td><code>CREATE CATALOG</code></td>
+<td>Metastore</td>
+<td>Create new catalogs</td>
+</tr>
+<tr>
+<td><code>CREATE EXTERNAL LOCATION</code></td>
+<td>Metastore</td>
+<td>Define external locations</td>
+</tr>
+<tr>
+<td><code>CREATE STORAGE CREDENTIAL</code></td>
+<td>Metastore</td>
+<td>Add storage credentials</td>
+</tr>
+<tr>
+<td><code>MANAGE</code></td>
+<td>Any object</td>
+<td>Grant or revoke privileges on behalf of others</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="grant-statement">GRANT Statement</h2>
+<pre><code class="language-sql">GRANT &lt;privilege&gt; [, &lt;privilege&gt; ...]
+ON &lt;object_type&gt; &lt;object_name&gt;
+TO &lt;principal&gt;;
+</code></pre>
+<p><code>&lt;principal&gt;</code> can be a user (<code>user@domain.com</code>), a group name, or <code>account users</code> (all users in the account).</p>
+<h3 id="typical-access-pattern">Typical access pattern</h3>
+<p>To give a group read access to a table, grant privileges at every level:</p>
+<pre><code class="language-sql">-- 1. Allow entering the catalog
+GRANT USE CATALOG ON CATALOG finance TO `data_analysts`;
+
+-- 2. Allow entering the schema
+GRANT USE SCHEMA ON SCHEMA finance.transactions TO `data_analysts`;
+
+-- 3. Allow reading the table
+GRANT SELECT ON TABLE finance.transactions.payments TO `data_analysts`;
+</code></pre>
+<h3 id="grant-on-a-schema-all-tables">Grant on a schema (all tables)</h3>
+<pre><code class="language-sql">GRANT USE SCHEMA, SELECT ON SCHEMA finance.transactions TO `data_scientists`;
+</code></pre>
+<h3 id="grant-create-privileges-for-data-engineers">Grant CREATE privileges for data engineers</h3>
+<pre><code class="language-sql">GRANT USE CATALOG ON CATALOG finance TO `data_engineers`;
+GRANT USE SCHEMA, CREATE TABLE, CREATE VIEW, MODIFY
+  ON SCHEMA finance.transactions
+  TO `data_engineers`;
+</code></pre>
+<h3 id="grant-all-privileges">Grant ALL PRIVILEGES</h3>
+<pre><code class="language-sql">GRANT ALL PRIVILEGES ON CATALOG finance TO `catalog_owners`;
+</code></pre>
+<hr />
+<h2 id="revoke-statement">REVOKE Statement</h2>
+<pre><code class="language-sql">REVOKE SELECT ON TABLE finance.transactions.payments FROM `data_analysts`;
+REVOKE ALL PRIVILEGES ON SCHEMA finance.transactions FROM `temp_users`;
+</code></pre>
+<hr />
+<h2 id="show-grants">SHOW GRANTS</h2>
+<pre><code class="language-sql">-- Who has privileges on a specific object?
+SHOW GRANTS ON TABLE finance.transactions.payments;
+
+-- What privileges does a principal hold?
+SHOW GRANTS TO `data_analysts`;
+SHOW GRANTS TO `user@example.com`;
+</code></pre>
+<hr />
+<h2 id="manage-privilege">MANAGE Privilege</h2>
+<p><code>MANAGE</code> allows the holder to grant and revoke privileges on an object to others, <strong>without needing to be a metastore admin</strong>. It is the delegation mechanism in Unity Catalog.</p>
+<pre><code class="language-sql">-- Grant ownership-like delegation on a schema
+GRANT MANAGE ON SCHEMA finance.transactions TO `schema_stewards`;
+
+-- The schema_stewards group can now:
+-- GRANT SELECT ON TABLE finance.transactions.payments TO &lt;anyone&gt;
+-- REVOKE SELECT ON TABLE finance.transactions.payments FROM &lt;anyone&gt;
+</code></pre>
+<p><code>MANAGE</code> does not grant data access itself — combine it with <code>SELECT</code>/<code>MODIFY</code> if the manager also needs to read data.</p>
+<hr />
+<h2 id="use-catalog-and-use-schema">USE CATALOG and USE SCHEMA</h2>
+<p>These are gateway privileges. Without them, a user cannot see or access anything inside the object, even if they have <code>SELECT</code> on a table within it.</p>
+<pre><code class="language-sql">-- Required to run: USE CATALOG finance
+GRANT USE CATALOG ON CATALOG finance TO `data_analysts`;
+
+-- Required to run: USE SCHEMA finance.transactions
+GRANT USE SCHEMA ON SCHEMA finance.transactions TO `data_analysts`;
+</code></pre>
+<p>A common mistake is granting <code>SELECT</code> on a table but forgetting <code>USE CATALOG</code> and <code>USE SCHEMA</code>, which results in <code>PERMISSION_DENIED</code> errors.</p>
+<hr />
+<h2 id="groups">Groups</h2>
+<h3 id="account-groups-vs-workspace-local-groups">Account Groups vs Workspace-Local Groups</h3>
+<p>Databricks has two distinct group scopes:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Account Groups</th>
+<th>Workspace-Local Groups</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Managed in</strong></td>
+<td>Databricks Account Console</td>
+<td>Individual workspace</td>
+</tr>
+<tr>
+<td><strong>Scope</strong></td>
+<td>Entire account, all workspaces</td>
+<td>Single workspace only</td>
+</tr>
+<tr>
+<td><strong>Synced to workspace</strong></td>
+<td>Yes (automatically or on demand)</td>
+<td>No — local only</td>
+</tr>
+<tr>
+<td><strong>Use in Unity Catalog</strong></td>
+<td>Yes</td>
+<td><strong>No</strong> — Unity Catalog only honours account-level groups</td>
+</tr>
+<tr>
+<td><strong>Use in workspace ACLs</strong></td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>Recommended</strong></td>
+<td>Yes, for all new projects</td>
+<td>Legacy — avoid for UC</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Unity Catalog only recognises account-level groups.</strong> If you try to GRANT to a workspace-local group in a Unity Catalog context, it will fail.</p>
+<h3 id="creating-account-groups-ui">Creating Account Groups (UI)</h3>
+<ol>
+<li>Go to <code>account.azuredatabricks.net</code> → <strong>User Management</strong> → <strong>Groups</strong>.</li>
+<li>Click <strong>Add Group</strong>, name it (e.g. <code>finance_analysts</code>).</li>
+<li>Add users or nest other groups.</li>
+<li>Assign the group to one or more workspaces.</li>
+</ol>
+<h3 id="creating-groups-via-databricks-cli">Creating Groups via Databricks CLI</h3>
+<pre><code class="language-bash"># Account-level group
+databricks account groups create --json '{&quot;displayName&quot;: &quot;finance_analysts&quot;}'
+
+# Add a member
+databricks account groups add-member &lt;group-id&gt; --json '{&quot;value&quot;: &quot;&lt;user-id&gt;&quot;}'
+
+# List groups
+databricks account groups list
+</code></pre>
+<h3 id="nesting-groups">Nesting Groups</h3>
+<p>Account groups can be nested. Privileges granted to a parent group are inherited by child group members.</p>
+<pre><code class="language-sql">-- Grant to parent group; members of child groups also benefit
+GRANT SELECT ON TABLE finance.transactions.payments TO `finance_team`;
+</code></pre>
+<h3 id="workspace-local-groups">Workspace-Local Groups</h3>
+<p>Still used for <strong>workspace-level ACLs</strong> (notebook, cluster, job, secret scope permissions) where Unity Catalog is not involved.</p>
+<pre><code class="language-bash"># Workspace-local group
+databricks groups create --profile my-workspace --json '{&quot;displayName&quot;: &quot;local_admins&quot;}'
+</code></pre>
+<hr />
+<h2 id="common-patterns">Common Patterns</h2>
+<h3 id="read-only-analyst-role">Read-only analyst role</h3>
+<pre><code class="language-sql">GRANT USE CATALOG          ON CATALOG prod            TO `analysts`;
+GRANT USE SCHEMA           ON SCHEMA prod.sales        TO `analysts`;
+GRANT SELECT               ON TABLE prod.sales.orders  TO `analysts`;
+GRANT SELECT               ON VIEW prod.sales.summary  TO `analysts`;
+</code></pre>
+<h3 id="data-engineer-role-write-access">Data engineer role (write access)</h3>
+<pre><code class="language-sql">GRANT USE CATALOG                      ON CATALOG prod     TO `engineers`;
+GRANT USE SCHEMA, CREATE TABLE, MODIFY ON SCHEMA prod.raw  TO `engineers`;
+GRANT READ VOLUME, WRITE VOLUME        ON VOLUME prod.raw.uploads TO `engineers`;
+</code></pre>
+<h3 id="data-owner-steward-can-delegate">Data owner / steward (can delegate)</h3>
+<pre><code class="language-sql">GRANT MANAGE ON SCHEMA prod.sales TO `sales_stewards`;
+</code></pre>
+<h3 id="service-principal-for-a-pipeline">Service principal for a pipeline</h3>
+<pre><code class="language-sql">GRANT USE CATALOG              ON CATALOG prod               TO `sp_etl_pipeline`;
+GRANT USE SCHEMA               ON SCHEMA prod.raw            TO `sp_etl_pipeline`;
+GRANT SELECT, MODIFY           ON TABLE prod.raw.events      TO `sp_etl_pipeline`;
+GRANT CREATE TABLE             ON SCHEMA prod.curated        TO `sp_etl_pipeline`;
+</code></pre>
+<hr />
+<h2 id="row-and-column-security">Row and Column Security</h2>
+<p>For more granular control use dynamic views (see <a href="../unity_catalog/#views">unity_catalog.md</a>) or <strong>row filters</strong> and <strong>column masks</strong> (Unity Catalog Premium).</p>
+<pre><code class="language-sql">-- Column mask function
+CREATE FUNCTION finance.security.mask_card_number(card STRING)
+RETURNS STRING
+RETURN CASE
+    WHEN is_account_group_member('card_auditors') THEN card
+    ELSE CONCAT('****-****-****-', RIGHT(card, 4))
+END;
+
+-- Apply the mask to a column
+ALTER TABLE finance.transactions.card_payments
+ALTER COLUMN card_number
+SET MASK finance.security.mask_card_number;
+</code></pre>
+<hr />
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="../unity_catalog/">unity_catalog.md</a> — Object hierarchy and DDL</li>
+<li><a href="../terraform/">terraform.md</a> — Automate grants with Terraform</li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../unity_catalog/" class="btn btn-neutral float-left" title="Unity Catalog"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../terraform/" class="btn btn-neutral float-right" title="Terraform">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../unity_catalog/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../terraform/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

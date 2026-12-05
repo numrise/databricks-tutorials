@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Unity Catalog - Databricks Tutorials</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Unity Catalog";
+        var mkdocs_page_input_path = "databricks/unity_catalog.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> Databricks Tutorials
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Spark</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../spark/">Getting Started</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../spark/01-installation-setup/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../spark/02-spark-fundamentals/">Fundamentals</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../spark/03-rdds-vs-dataframes/">RDDs vs DataFrames</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../spark/04-working-with-dataframes/">Working with DataFrames</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../spark/05-spark-sql-basics/">Spark SQL</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../spark/06-reading-writing-data/">Reading & Writing Data</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../spark/performance-tuning/">Performance Tuning</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Databricks</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../">Getting Started</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../setup/">Setup</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../workspace/">Workspace & Clusters</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../notebooks/">Notebooks</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Unity Catalog</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#object-hierarchy">Object Hierarchy</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#metastore">Metastore</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#catalog">Catalog</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#schema-database">Schema (Database)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tables">Tables</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#views">Views</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#columns">Columns</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#volumes">Volumes</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#delta-sharing">Delta Sharing</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#data-lineage">Data Lineage</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tags-and-classification">Tags and Classification</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#storage-credentials-and-external-locations">Storage Credentials and External Locations</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#related">Related</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../permissions/">Permissions & Access Control</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../terraform/">Terraform</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Azure Databricks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../azure-databricks/">Getting Started</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../azure-databricks/setup/">Setup on Azure</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../azure-databricks/integration/">Integration</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../azure-databricks/cost/">Cost Optimization</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Data Governance</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../governance/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../governance/collibra/">Collibra</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../governance/dsa/">Data Sharing & Stewardship (DSA)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../governance/data_usage/">Data Usage Policies</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Guides</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guides/setup/">Setup Guide</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guides/troubleshooting/">Troubleshooting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guides/resources/">Resources</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../guides/best-practices/">Best Practices</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Reference</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="" href="../../CONTRIBUTING.md">Contributing</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="../../MIGRATION_SUMMARY.md">Migration Summary</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="../../PROJECT_COMPLETION.md">Completion Report</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../about/">About</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">Databricks Tutorials</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Databricks</li>
+      <li class="breadcrumb-item active">Unity Catalog</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="unity-catalog">Unity Catalog</h1>
+<p>Unity Catalog is Databricks' unified governance layer for all data and AI assets across workspaces and clouds. It provides a single place to manage access control, data lineage, auditing, and data discovery.</p>
+<ul>
+<li><a href="https://docs.databricks.com/en/data-governance/unity-catalog/index.html">Unity Catalog documentation</a></li>
+<li><a href="https://www.youtube.com/watch?v=3BbFz4YpUeU">Unity Catalog overview (video)</a></li>
+</ul>
+<hr />
+<h2 id="object-hierarchy">Object Hierarchy</h2>
+<p>Unity Catalog organises objects in a three-level namespace:</p>
+<pre><code class="language-text">Metastore
+  └── Catalog
+        └── Schema (Database)
+              ├── Table
+              ├── View
+              ├── Volume
+              └── Function
+</code></pre>
+<p>Reference objects with the fully qualified name:</p>
+<pre><code class="language-sql">catalog_name.schema_name.table_name
+</code></pre>
+<h3 id="metastore">Metastore</h3>
+<p>The top-level container for all Unity Catalog metadata in a region. One metastore per region per account. It is linked to one or more workspaces.</p>
+<h3 id="catalog">Catalog</h3>
+<p>The first level of the namespace. Organises schemas (databases) by subject area, environment, or business domain.</p>
+<pre><code class="language-sql">-- List catalogs
+SHOW CATALOGS;
+
+-- Create a catalog
+CREATE CATALOG IF NOT EXISTS finance;
+
+-- Set the active catalog for the session
+USE CATALOG finance;
+
+-- Drop a catalog (must be empty)
+DROP CATALOG finance;
+</code></pre>
+<h3 id="schema-database">Schema (Database)</h3>
+<p>The second level. Groups related tables, views, and functions within a catalog. The terms <em>schema</em> and <em>database</em> are interchangeable in Databricks SQL.</p>
+<pre><code class="language-sql">-- List schemas in the active catalog
+SHOW SCHEMAS;
+SHOW DATABASES;               -- alias
+
+-- Create
+CREATE SCHEMA IF NOT EXISTS finance.transactions;
+
+-- Set active schema
+USE SCHEMA finance.transactions;
+USE DATABASE finance.transactions;   -- alias
+
+-- Drop (must be empty unless CASCADE)
+DROP SCHEMA finance.transactions CASCADE;
+</code></pre>
+<h3 id="tables">Tables</h3>
+<p>Tables hold structured data. Unity Catalog supports <strong>managed tables</strong> (lifecycle owned by Databricks) and <strong>external tables</strong> (data in customer-controlled storage).</p>
+<pre><code class="language-sql">-- Create a managed table
+CREATE TABLE finance.transactions.payments (
+    id        BIGINT NOT NULL,
+    amount    DECIMAL(18, 2),
+    currency  STRING,
+    paid_at   TIMESTAMP
+)
+USING DELTA;
+
+-- Create an external table
+CREATE TABLE finance.transactions.raw_events
+USING PARQUET
+LOCATION 'abfss://raw@mystorageaccount.dfs.core.windows.net/events/';
+
+-- List tables in current schema
+SHOW TABLES;
+SHOW TABLES IN finance.transactions;
+
+-- Describe a table
+DESCRIBE TABLE EXTENDED finance.transactions.payments;
+
+-- Drop
+DROP TABLE IF EXISTS finance.transactions.payments;
+</code></pre>
+<h3 id="views">Views</h3>
+<p>Views are virtual tables defined by a SQL query. They do not store data.</p>
+<pre><code class="language-sql">-- Standard view
+CREATE VIEW finance.transactions.monthly_totals AS
+SELECT
+    DATE_TRUNC('month', paid_at) AS month,
+    SUM(amount)                  AS total_amount,
+    currency
+FROM finance.transactions.payments
+GROUP BY 1, 3;
+
+-- Drop
+DROP VIEW IF EXISTS finance.transactions.monthly_totals;
+</code></pre>
+<p><strong>Dynamic views</strong> enforce row- and column-level security using <code>current_user()</code> and <code>is_account_group_member()</code>:</p>
+<pre><code class="language-sql">CREATE VIEW finance.transactions.payments_masked AS
+SELECT
+    id,
+    CASE
+        WHEN is_account_group_member('finance_analysts')
+        THEN amount
+        ELSE NULL
+    END AS amount,
+    currency,
+    paid_at
+FROM finance.transactions.payments;
+</code></pre>
+<h3 id="columns">Columns</h3>
+<p>Columns belong to tables and views. Unity Catalog supports column-level security and tagging.</p>
+<pre><code class="language-sql">-- Add a column
+ALTER TABLE finance.transactions.payments
+ADD COLUMN merchant_id STRING;
+
+-- Rename a column (Delta only)
+ALTER TABLE finance.transactions.payments
+RENAME COLUMN merchant_id TO merchant_ref;
+
+-- Apply a tag to a column (requires APPLY TAG privilege)
+ALTER TABLE finance.transactions.payments
+ALTER COLUMN amount SET TAGS ('pii' = 'true', 'classification' = 'confidential');
+</code></pre>
+<h3 id="volumes">Volumes</h3>
+<p>Volumes are Unity Catalog objects that govern access to non-tabular files (CSV, JSON, images, binaries).</p>
+<pre><code class="language-sql">-- Managed volume (Databricks controls storage)
+CREATE VOLUME finance.transactions.raw_files;
+
+-- External volume
+CREATE EXTERNAL VOLUME finance.transactions.archive
+LOCATION 'abfss://archive@mystorageaccount.dfs.core.windows.net/';
+
+-- Read a file from a volume
+SELECT * FROM read_files('/Volumes/finance/transactions/raw_files/data.csv');
+</code></pre>
+<hr />
+<h2 id="delta-sharing">Delta Sharing</h2>
+<p>Unity Catalog enables sharing data with external recipients without copying it.</p>
+<pre><code class="language-sql">-- Create a share
+CREATE SHARE finance_external_share;
+
+-- Add a table to the share
+ALTER SHARE finance_external_share
+ADD TABLE finance.transactions.monthly_totals;
+
+-- Create a recipient
+CREATE RECIPIENT external_partner
+USING ID 'recipient@partner.com';
+
+-- Grant access
+GRANT SELECT ON SHARE finance_external_share TO RECIPIENT external_partner;
+</code></pre>
+<hr />
+<h2 id="data-lineage">Data Lineage</h2>
+<p>Unity Catalog automatically tracks column-level lineage for tables and views. View lineage in:</p>
+<ul>
+<li>Catalog Explorer → table → <strong>Lineage</strong> tab</li>
+<li>REST API: <code>GET /api/2.0/lineage-tracking/table-lineage</code></li>
+</ul>
+<hr />
+<h2 id="tags-and-classification">Tags and Classification</h2>
+<pre><code class="language-sql">-- Tag a table
+ALTER TABLE finance.transactions.payments
+SET TAGS ('domain' = 'finance', 'env' = 'prod');
+
+-- Tag a schema
+ALTER SCHEMA finance.transactions
+SET TAGS ('pii_present' = 'true');
+
+-- Tag a catalog
+ALTER CATALOG finance
+SET TAGS ('owner' = 'finance-team');
+</code></pre>
+<hr />
+<h2 id="storage-credentials-and-external-locations">Storage Credentials and External Locations</h2>
+<p>Unity Catalog uses <strong>storage credentials</strong> (Azure Managed Identity or Service Principal) and <strong>external locations</strong> to grant access to cloud storage.</p>
+<pre><code class="language-sql">-- Create a storage credential (usually done via Terraform or UI)
+CREATE STORAGE CREDENTIAL my_adls_cred
+WITH AZURE_MANAGED_IDENTITY (
+    CONNECTOR_ID = '/subscriptions/.../connectors/my-connector'
+);
+
+-- Create an external location
+CREATE EXTERNAL LOCATION finance_raw
+URL 'abfss://raw@mystorageaccount.dfs.core.windows.net/'
+WITH (STORAGE CREDENTIAL my_adls_cred);
+</code></pre>
+<hr />
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="../permissions/">permissions.md</a> — GRANT, MANAGE, account groups</li>
+<li><a href="../terraform/">terraform.md</a> — Managing Unity Catalog with Terraform</li>
+<li><a href="../workspace/">workspace.md</a> — Workspace and cluster configuration</li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../notebooks/" class="btn btn-neutral float-left" title="Notebooks"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../permissions/" class="btn btn-neutral float-right" title="Permissions & Access Control">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../notebooks/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../permissions/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
